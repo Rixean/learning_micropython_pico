@@ -32,7 +32,7 @@ while True:
     # convert bytes to temperature in degrees celsius
     temperature = 27 - (reading - 0.706)/0.001721
 
-    log_file.write(str(temperature)) # write temperature value to buffer
+    log_file.write(str(temperature) + '\n') # write temperature value to buffer
     log_file.flush() # save buffer content to persitent memory
 
     utime.sleep(1) # pause execution for 1 second
@@ -41,9 +41,12 @@ while True:
     if minute_counter == 60:
         log_file.close() # close current log file
         log_nr = (log_nr + 1) % 2 # switch log file number
-        log_file = open(("temperature_" + str(log_nr) + "txt"), "w") # open new log file
+        log_file = open(("temperature_" + str(log_nr) + ".txt"), "w") # open new log file
         minute_counter = 0 # reset counter after 1 minute
 
 # file can be read in repl by opening it and reading its contents:
 # file = open("temperature.txt", "r")
 # file.read()
+
+# pi pico has 128kB persistent memory, that's why I focussed on rotating log and limiting
+# the logs that I can see. For reference 'hello world' = 11 bytes (11 characters)
