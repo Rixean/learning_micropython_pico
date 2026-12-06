@@ -50,3 +50,7 @@ while True:
 
 # pi pico has 128kB persistent memory, that's why I focussed on rotating log and limiting
 # the logs that I can see. For reference 'hello world' = 11 bytes (11 characters)
+
+# after deploying thist script to the pico and resetting using leader mp, using mpremote repl
+# command starts an interactive terminal but I can not input anything. How is this possible?
+# Is it because of the while True loop? if so, How can an infinite loop be repled?
