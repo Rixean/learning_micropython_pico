@@ -9,6 +9,10 @@ import machine
 import utime
 from I2C_LCD import I2CLcd
 
+# custom libraries need to be uploaded to pico file system root or in lib folder
+# mpremote fs mkdir :lib
+# mpremote fs cp I2C_LCD.py LCD_API.py :/lib
+
 # initialize I2C
 my_i2c_0 = machine.I2C(
         0, # using I2C0 on pico
@@ -32,5 +36,5 @@ my_lcd = I2CLcd(
 
 # equivalent to getting started book
 my_lcd.clear() # replaces sending the 0x01 clear command
-my_lcd.move_to(0,0) # column 0, row 0 (top line)
-my_lcd.putstr("Hello World") # replace looping through characters with write to()
+my_lcd.move_to(2,0) # column 0, row 0 (top line)
+my_lcd.putstr("Hello World!") # replace looping through characters with write to()
