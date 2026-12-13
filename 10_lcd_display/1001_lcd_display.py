@@ -9,4 +9,28 @@ import machine
 import utime
 from I2C_LCD import I2CLcd
 
+# initialize I2C
+my_i2c_0 = machine.I2C(
+        0, # using I2C0 on pico
+        sda=machine.Pin(0), # GP0 as data pin
+        scl=machine.Pin(1), # GP1 as clock pin
+        freq=400000 # 400 megahertz frequency
+        )
 
+# detect I2C LCD Display address (usually 0x27 or 0x3F)
+my_devices = my_i2c_0.scan()
+if not my_devices:
+    raise RuntimeError("No I2C devices found. Check your SDA/SCL wiring.")
+
+# initialize freenove LCD object (2 rows, 16 columns)
+my_lcd = I2CLcd(
+        my_i2c_0,
+        my_devices[0],
+        2,
+        16
+        )
+
+# equivalent to getting started book
+my_lcd.clear() # replaces sending the 0x01 clear command
+my_lcd.move_to(0,0) # column 0, row 0 (top line)
+my_lcd.putstr("Hello World") # replace looping through characters with write to()
