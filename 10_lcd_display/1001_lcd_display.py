@@ -15,10 +15,10 @@ from I2C_LCD import I2CLcd # freenove libs are in project root folder
 
 # initialize I2C
 my_i2c_0 = machine.I2C(
-        0, # using I2C0 on pico
+        0,                  # using I2C0 on pico
         sda=machine.Pin(0), # GP0 as data pin
         scl=machine.Pin(1), # GP1 as clock pin
-        freq=400000 # 400 megahertz frequency
+        freq=400000         # 400 megahertz frequency
         )
 
 # detect I2C LCD Display address (usually 0x27 or 0x3F)
@@ -28,16 +28,16 @@ if not my_devices:
 
 # initialize freenove LCD object (2 rows, 16 columns)
 my_lcd = I2CLcd(
-        my_i2c_0,
-        my_devices[0],
-        2,
-        16
+        my_i2c_0,      # initialized machine.i2c object
+        my_devices[0], # i2c object address
+        2,             # lcd screen has 2 rows
+        16             # lcd screen has 16 columns
         )
 
-# equivalent to getting started book
-my_lcd.clear() # replaces sending the 0x01 clear command
-my_lcd.move_to(2,0) # column 0, row 0 (top line)
-my_lcd.putstr("Hallo TIAGO.") # replace looping through characters with write to()
-my_lcd.move_to(1,1) # column 0, row 0 (top line)
+# freenove equivalent to getting started book
+my_lcd.clear()                  # replaces sending the 0x01 clear command
+my_lcd.move_to(2,0)             # column 0, row 0 (top line)
+my_lcd.putstr("Hallo TIAGO.")   # replace looping through characters with write to()
+my_lcd.move_to(1,1)             # column 0, row 0 (top line)
 my_lcd.putstr("Gelber Gurtel.") # replace looping through characters with write to()
 
