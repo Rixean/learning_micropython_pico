@@ -4,6 +4,7 @@
   "stubPath": "../mpvenv/lib/python3.13/site-packages",
   "extraPaths": [
     "../mpvenv/lib/python3.13/site-packages",
+    "./lib"
   ],
   "reportMissingModuleSource": "none",
   "reportMissingImports": "warning"

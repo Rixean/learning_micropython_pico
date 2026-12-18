@@ -7,7 +7,7 @@
 
 import machine
 import utime
-from I2C_LCD import I2CLcd
+from I2C_LCD import I2CLcd # freenove libs are in project root folder
 
 # custom libraries need to be uploaded to pico file system root or in lib folder
 # mpremote fs mkdir :lib
@@ -37,4 +37,7 @@ my_lcd = I2CLcd(
 # equivalent to getting started book
 my_lcd.clear() # replaces sending the 0x01 clear command
 my_lcd.move_to(2,0) # column 0, row 0 (top line)
-my_lcd.putstr("Hello World!") # replace looping through characters with write to()
+my_lcd.putstr("Hallo TIAGO.") # replace looping through characters with write to()
+my_lcd.move_to(1,1) # column 0, row 0 (top line)
+my_lcd.putstr("Gelber Gurtel.") # replace looping through characters with write to()
+
